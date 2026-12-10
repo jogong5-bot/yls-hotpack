@@ -35,7 +35,8 @@ li>b:first-child{font:400 30px/1.1 var(--display);color:var(--accent);grid-row:s
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line)}th{color:var(--sub);font-weight:400}td:last-child,th:last-child{text-align:right}
 .col{display:grid;gap:24px}
 .btns{display:flex;flex-wrap:wrap;gap:10px}.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:6px;background:var(--accent);color:var(--bg);border:2px solid var(--accent);text-decoration:none}.btn.line{background:none;color:var(--accent)}
-.btn:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #00aeef;outline-offset:2px}
+.lead p.alt{font-size:15px;color:var(--sub)}.alt button{font:600 14px/1 var(--body);min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg);cursor:pointer}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #00aeef;outline-offset:2px}
 .calc{display:grid;gap:10px}.calc input{font:400 28px/1.2 var(--display);width:130px;padding:8px 12px;border:2px solid var(--line);border-radius:6px;background:var(--panel);color:var(--fg)}.calc output{font:400 24px/1.3 var(--display);color:var(--accent)}
 @media (min-width:760px){.top{grid-template-columns:1fr 1fr;gap:48px}.two{grid-template-columns:1fr 1fr;gap:48px;align-items:start}}
 </style>
@@ -49,6 +50,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 <p>나눠 줄 핫팩 앞면 아래쪽에 학원 이름과 전화번호가 보이도록 흰 스티커를 한 장씩 붙입니다.</p>
 <dl><dt>핫팩</dt><dd>9.5 × 16cm</dd><dt>스티커</dt><dd>6.4 × 3.4cm, 흰색</dd><dt>라벨지</dt><dd>GL9124, A4 한 장에 24개</dd><dt>가격</dt><dd>100장 9,900원 (12월 10일 쿠팡)</dd></dl>
 <div class="btns"><a class="btn" href="https://www.coupang.com/vp/products/7544668617?itemId=19841512105&amp;vendorItemId=94596603074">쿠팡에서 라벨지 사기</a><a class="btn line" href="label.pdf" download="예일 핫팩 스티커 라벨지용.pdf">인쇄 파일 받기</a></div>
+<p class="alt">쿠팡이 ‘사용권한이 없습니다’라고 하면 쿠팡 앱에서 <b>글로리텍 GL9124</b>를 검색하거나 <a href="https://glorytec.co.kr/product/detail.html?product_no=2824&amp;cate_no=24&amp;display_group=1">제조사 쇼핑몰</a>에서 사세요. <button type="button" id="cp">검색어 복사</button></p>
 </div>
 <figure><img src="mock.jpg?v=2" width="880" height="1160" alt="분홍색 핫팩 앞면 아래쪽에 예일어학원 로고 스티커를 붙인 모습"><figcaption>붙였을 때 예상 모습(합성 사진)</figcaption></figure>
 </header>
@@ -80,7 +82,8 @@ s+='<rect x="'+x+'" y="'+y+'" width="64" height="33.8" rx="2.5" fill="none" stro
 document.getElementById('sheet').innerHTML=s;
 var n=document.getElementById('n'),o=document.getElementById('o');
 function go(){var v=Math.floor(+n.value),k=Math.ceil(v/24);o.textContent=v>0?'라벨지 '+k.toLocaleString()+'장'+(k>100?' (100매 '+Math.ceil(k/100)+'묶음)':' (100매 한 묶음이면 됩니다)'):'핫팩 수를 적어 주세요'}
-n.addEventListener('input',go);go()})();
+n.addEventListener('input',go);go();
+var cp=document.getElementById('cp');cp.onclick=function(){navigator.clipboard.writeText('글로리텍 GL9124').then(function(){cp.textContent='복사했어요'},function(){cp.textContent='글로리텍 GL9124'})}})();
 </script>
 </body>
 </html>
